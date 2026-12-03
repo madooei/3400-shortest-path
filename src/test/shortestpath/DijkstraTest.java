@@ -37,31 +37,31 @@ public class DijkstraTest {
 
   @Test
   public void distanceToANeighborCanTakeACheaperDetour() {
-    // The edge 0-1 costs 50, and the route 0, 2, 3, 1 costs 6 + 7 + 9.
+    // The edge 0-1 costs 25, and the route 0, 2, 3, 1 costs 6 + 7 + 9.
     assertEquals(22.0, distance(exampleGraph(), 0, 1));
   }
 
   @Test
   public void distanceToFiveGoesThroughThree() {
-    assertEquals(28.0, distance(exampleGraph(), 0, 5));
+    assertEquals(48.0, distance(exampleGraph(), 0, 5));
   }
 
   @Test
   public void distanceToFourIsNotTheFewestEdgeRoute() {
-    // The route 0, 1, 4 costs 80, and the route 0, 2, 3, 5, 4 costs 39.
-    assertEquals(39.0, distance(exampleGraph(), 0, 4));
+    // The route 0, 1, 4 costs 55, and the route 0, 2, 3, 1, 4 costs 52.
+    assertEquals(52.0, distance(exampleGraph(), 0, 4));
   }
 
   @Test
   public void distanceFromAnotherSourceToZero() {
-    // From 3, the route 3, 2, 0 costs 13, and the route 3, 1, 0 costs 59.
+    // From 3, the route 3, 2, 0 costs 13, and the route 3, 1, 0 costs 34.
     assertEquals(13.0, distance(exampleGraph(), 3, 0));
   }
 
   @Test
   public void distanceFromAnotherSourceToFour() {
-    // From 3, the route 3, 5, 4 costs 26, and the route 3, 1, 4 costs 39.
-    assertEquals(26.0, distance(exampleGraph(), 3, 4));
+    // From 3, the route 3, 1, 4 costs 39, and the route 3, 5, 4 costs 46.
+    assertEquals(39.0, distance(exampleGraph(), 3, 4));
   }
 
   @Test
@@ -116,8 +116,8 @@ public class DijkstraTest {
 
   @Test
   public void searchAsksEachVertexForItsNeighborsOnce() {
-    // On the example graph, 1 and 4 each get a cheaper distance while they are
-    // on the frontier. Each of them is still settled only once.
+    // On the example graph, 1 gets a cheaper distance while it is on the
+    // frontier. It is still settled only once.
     CountingGraph graph = new CountingGraph();
     addExampleEdges(graph);
     distance(graph, 0, 4);
@@ -151,12 +151,12 @@ public class DijkstraTest {
     for (int vertex = 0; vertex <= 5; vertex++) {
       graph.addVertex(vertex);
     }
-    addUndirected(graph, 0, 1, 50);
+    addUndirected(graph, 0, 1, 25);
     addUndirected(graph, 0, 2, 6);
     addUndirected(graph, 1, 3, 9);
     addUndirected(graph, 1, 4, 30);
     addUndirected(graph, 2, 3, 7);
-    addUndirected(graph, 3, 5, 15);
+    addUndirected(graph, 3, 5, 35);
     addUndirected(graph, 4, 5, 11);
   }
 

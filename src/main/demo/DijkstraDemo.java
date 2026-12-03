@@ -14,9 +14,9 @@ public final class DijkstraDemo {
 
   public static void main(String[] args) {
     Graph<Integer> graph = buildExampleGraph();
-    System.out.println("edges: 0-1 (50), 0-2 (6), 1-3 (9), 1-4 (30), 2-3 (7), 3-5 (15), 4-5 (11)");
+    System.out.println("edges: 0-1 (25), 0-2 (6), 1-3 (9), 1-4 (30), 2-3 (7), 3-5 (35), 4-5 (11)");
 
-    // Expect 0.0, 22.0, 6.0, 13.0, 39.0, and 28.0 for the vertices 0 through 5.
+    // Expect 0.0, 22.0, 6.0, 13.0, 52.0, and 48.0 for the vertices 0 through 5.
     Map<Integer, Double> distance = Dijkstra.search(graph, 0);
     System.out.println("cheapest cost from 0:");
     for (int vertex = 0; vertex <= 5; vertex++) {
@@ -30,12 +30,12 @@ public final class DijkstraDemo {
     for (int vertex = 0; vertex <= 5; vertex++) {
       graph.addVertex(vertex);
     }
-    addUndirected(graph, 0, 1, 50);
+    addUndirected(graph, 0, 1, 25);
     addUndirected(graph, 0, 2, 6);
     addUndirected(graph, 1, 3, 9);
     addUndirected(graph, 1, 4, 30);
     addUndirected(graph, 2, 3, 7);
-    addUndirected(graph, 3, 5, 15);
+    addUndirected(graph, 3, 5, 35);
     addUndirected(graph, 4, 5, 11);
     return graph;
   }
